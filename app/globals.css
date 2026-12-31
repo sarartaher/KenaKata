@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-destructive: var(--destructive);
+}
+
+:root {
+  color-scheme: light;
+  --background: #faf8f5;
+  --foreground: #1a1614;
+  --card: #ffffff;
+  --card-foreground: #1a1614;
+  --muted: #f2ede6;
+  --muted-foreground: #5f5751;
+  --border: #e6dfd5;
+  --input: #d8cfc3;
+  --ring: #c84b31;
+  --primary: #c84b31;
+  --primary-foreground: #ffffff;
+  --accent-soft: #fdf0ec;
+  --destructive: #b91c1c;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #141210;
+  --foreground: #f6f2ec;
+  --card: #1d1a17;
+  --card-foreground: #f6f2ec;
+  --muted: #27231f;
+  --muted-foreground: #a89f96;
+  --border: #302b26;
+  --input: #3e3731;
+  --ring: #e06449;
+  --primary: #e06449;
+  --primary-foreground: #141210;
+  --accent-soft: #2e1d18;
+  --destructive: #ef4444;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.hero-surface {
+  background-image: radial-gradient(
+    ellipse 70% 60% at 80% 0%,
+    color-mix(in srgb, var(--primary) 12%, transparent),
+    transparent 70%
+  );
+}

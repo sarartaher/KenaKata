@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.taste-skill/
+public/uploads/
+.env.local
+.env*.local
+*.log
