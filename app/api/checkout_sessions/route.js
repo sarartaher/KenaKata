@@ -92,7 +92,7 @@ export async function POST(request) {
     }
 
     const session = await stripe.checkout.sessions.create({
-      ui_mode: "hosted",
+      ui_mode: "hosted_page",
       line_items: lineItems,
       mode: "payment",
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
