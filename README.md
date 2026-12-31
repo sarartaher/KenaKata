@@ -20,10 +20,9 @@ KrishiHaat connects verified Bangladeshi farmer cooperatives (Operators) directl
 - **Light / Dark Mode**, Framer Motion animations, Sonner toast notifications, custom Loading & 404 pages.
 
 ## Test Accounts
-*(Register these or promote an admin in MongoDB `mpp` -> `user` collection by setting `role: "admin"`)*
-- **Admin:** *(add your admin email & password before submission)*
-- **Verified Operator:** *(register as Operator, then verify from Admin Dashboard)*
-- **Buyer (User):** *(register as Buyer)*
+- **Admin:** `saifurtahersarar7@gmail.com` / `Admin.krishi`
+- **Verified Operator:** `alimran2k2@gmail.com` / `01723549522Imran`
+- **Buyer (User):** `mirzaanik927@gmail.com` / `01778899809Anik`
 
 ## Main Packages Used
 `next`, `react`, `better-auth`, `mongodb`, `tailwindcss`, `framer-motion`, `recharts`, `sonner`, `lucide-react`
