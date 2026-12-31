@@ -1,8 +1,8 @@
-// client/components/chatbot/chatbot.jsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
+import { authFetch } from "@/lib/api";
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +12,8 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      content: "হ্যালো! KenaKata সম্পর্কে কী জানতে চান?",
+      content:
+        "Hello! Ask me about open harvest batches, prices in BDT, or crop storage tips on KrishiHaat.",
     },
   ]);
 
@@ -34,16 +35,19 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await authFetch("/api/ai/assistant", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: updatedMessages }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Could not get a reply.");
+        setError(
+          response.status === 401
+            ? "Please log in to use the Harvest Assistant."
+            : data.message || "Could not get a reply."
+        );
         return;
       }
 
@@ -52,7 +56,7 @@ export default function Chatbot() {
         { role: "assistant", content: data.reply },
       ]);
     } catch {
-      setError("Network error.");
+      setError("Network error. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -62,13 +66,13 @@ export default function Chatbot() {
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end sm:bottom-5 sm:right-5">
       {isOpen && (
         <div className="mb-3 flex h-[min(460px,calc(100vh-7rem))] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-lg">
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <h2 className="text-sm font-semibold text-foreground">KenaKata Assistant</h2>
+          <div className="flex items-center justify-between border-b border-border bg-primary px-4 py-3 text-primary-foreground">
+            <h2 className="text-sm font-semibold">Harvest Assistant</h2>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close chat"
-              className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-white/15"
             >
               <X className="h-4 w-4" />
             </button>
@@ -93,7 +97,7 @@ export default function Chatbot() {
             ))}
 
             {isLoading && (
-              <p className="text-xs text-muted-foreground">Typing...</p>
+              <p className="text-xs text-muted-foreground">Thinking...</p>
             )}
 
             {error && (
@@ -113,7 +117,7 @@ export default function Chatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question..."
+              placeholder="Ask about open harvests..."
               aria-label="Chat message"
               disabled={isLoading}
               className="h-10 flex-1 rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-50"
@@ -121,7 +125,7 @@ export default function Chatbot() {
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+              className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-40"
             >
               Send
             </button>
@@ -136,7 +140,7 @@ export default function Chatbot() {
         className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground shadow-md transition-opacity hover:opacity-90"
       >
         <MessageCircle className="h-4 w-4" />
-        <span>{isOpen ? "Close" : "Chat"}</span>
+        <span>{isOpen ? "Close" : "AI Assistant"}</span>
       </button>
     </div>
   );

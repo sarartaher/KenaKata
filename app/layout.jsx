@@ -1,11 +1,10 @@
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import Chatbot from "@/components/chatbot/chatbot";
+import SiteShell from "@/components/layout/SiteShell";
 
 export const metadata = {
-  title: "KenaKata",
-  description: "Browse, shop, and manage products on KenaKata.",
+  title: "KrishiHaat — Farm-to-Home Harvest Pre-Order",
+  description:
+    "Pre-order seasonal harvests directly from verified Bangladeshi farmer cooperatives.",
 };
 
 const themeScript = `try {
@@ -26,10 +25,7 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
       >
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
-        <Chatbot />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
