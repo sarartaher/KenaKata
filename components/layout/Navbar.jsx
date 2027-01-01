@@ -57,6 +57,9 @@ export default function Navbar() {
             <Link href="/batches" className={linkClass("/batches")}>
               Harvest Batches
             </Link>
+            <Link href="/ai-assistant" className={linkClass("/ai-assistant")}>
+              AI Assistant
+            </Link>
             <Link href="/about" className={linkClass("/about")}>
               About
             </Link>
@@ -170,6 +173,9 @@ export default function Navbar() {
             </Link>
             <Link href="/batches" onClick={() => setMenuOpen(false)} className={linkClass("/batches")}>
               Harvest Batches
+            </Link>
+            <Link href="/ai-assistant" onClick={() => setMenuOpen(false)} className={linkClass("/ai-assistant")}>
+              AI Assistant
             </Link>
             <Link href="/about" onClick={() => setMenuOpen(false)} className={linkClass("/about")}>
               About

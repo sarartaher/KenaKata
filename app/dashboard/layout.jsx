@@ -14,6 +14,7 @@ import {
   Package,
   PlusCircle,
   ShoppingBag,
+  Sparkles,
   Sprout,
   User,
   Users,
@@ -29,6 +30,7 @@ const MENUS = {
     { href: "/dashboard/user", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/user/orders", label: "My Orders", icon: ShoppingBag },
     { href: "/dashboard/user/payments", label: "Payment History", icon: CreditCard },
+    { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles },
     { href: "/dashboard/profile", label: "Profile", icon: User },
   ],
   operator: [

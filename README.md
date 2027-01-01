@@ -14,9 +14,11 @@ KrishiHaat connects verified Bangladeshi farmer cooperatives (Operators) directl
   - **Buyer**: Overview stats, filterable My Orders, Payment History.
   - **Operator**: Verification banner, Aggregation stats, Add Batch (with AI description writer + ImgBB upload), My Batches (edit, status transitions `open -> dispatched -> delivered` or `cancelled`, buyer list).
   - **Admin**: Aggregation analytics + Recharts revenue-by-crop chart, Crops CRUD, User & Operator verification, All Batches, Transactions.
-- **AI Features (Google Gemini via Express `/api/ai/*`)**:
-  - **Harvest Assistant Chatbot**: Recommends real open batches from MongoDB with live prices, districts, and harvest dates.
-  - **AI Batch Description Writer**: Helps verified operators write clear harvest descriptions on the Add Batch page.
+## AI Integration (Google Gemini via Express `modules/ai`)
+All Gemini API calls run strictly on the Express backend (`GEMINI_API_KEY` is only stored in the server `.env`, never on the client):
+1. **AI Harvest Assistant (`/ai-assistant` & floating button)** — Reachable directly from the **Navbar (`AI Assistant`)** and the **Buyer Dashboard sidebar**. Calls `POST /api/ai/assistant`, which queries live open harvest batches and active crops from MongoDB and sends them with a KrishiHaat-specific system instruction so the assistant recommends real batches, BDT/kg prices, districts, and harvest dates. Includes loading indicators and friendly error handling (including free-tier 429 rate limits).
+2. **AI Storage & Recipe Tips (`/batches/[id]`)** — On every Batch Details page, buyers can click **Get Tips** (`POST /api/ai/crop-tips`) to receive crop-specific storage, ripening, and Bangladeshi recipe ideas grounded in the batch's crop and district.
+3. **AI Batch Description Writer (`/dashboard/operator/add-batch`)** — Verified operators can click **Write with AI** (`POST /api/ai/describe-batch`) to draft a concise, factual harvest description from the selected crop, district, and notes.
 - **Light / Dark Mode**, Framer Motion animations, Sonner toast notifications, custom Loading & 404 pages.
 
 ## Test Accounts

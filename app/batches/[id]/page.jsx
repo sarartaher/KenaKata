@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Calendar, MapPin, Sprout, Truck, UserCheck } from "lucide-react";
+import { ArrowLeft, Calendar, Loader2, MapPin, Sparkles, Sprout, Truck, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { API_URL, authFetch, formatBDT, formatDate } from "@/lib/api";
@@ -27,6 +27,11 @@ export default function BatchDetailsPage() {
   const [deliveryDistrict, setDeliveryDistrict] = useState("Dhaka");
   const [deliveryAddress, setDeliveryAddress] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  // AI Storage & Recipe Tips state
+  const [aiTips, setAiTips] = useState("");
+  const [loadingTips, setLoadingTips] = useState(false);
+  const [tipsError, setTipsError] = useState("");
 
   useEffect(() => {
     async function loadBatch() {
@@ -103,6 +108,32 @@ export default function BatchDetailsPage() {
   const soldKg = Math.max(0, batch.totalKg - batch.availableKg);
   const progressPct = Math.min(100, Math.round((soldKg / Math.max(1, batch.totalKg)) * 100));
 
+  async function handleLoadCropTips() {
+    if (!user) {
+      toast.error("Please log in to view AI storage & recipe tips.");
+      router.push(`/login?redirect=/batches/${batch._id}`);
+      return;
+    }
+    setLoadingTips(true);
+    setTipsError("");
+    try {
+      const res = await authFetch("/api/ai/crop-tips", {
+        method: "POST",
+        body: JSON.stringify({ batchId: batch._id, cropName: batch.cropName }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setTipsError(data.message || "Could not load tips right now.");
+        return;
+      }
+      setAiTips(data.tips || "");
+    } catch {
+      setTipsError("Network error while loading tips.");
+    } finally {
+      setLoadingTips(false);
+    }
+  }
+
   async function handlePreOrderSubmit(e) {
     e.preventDefault();
 
@@ -174,6 +205,40 @@ export default function BatchDetailsPage() {
             <p className="text-sm text-muted-foreground">
               Operator: {batch.operatorName} &middot; {batch.district}
             </p>
+          </div>
+
+          <div className="rounded-xl border border-border bg-card p-5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <Sparkles className="h-4 w-4 text-primary" />
+                AI Storage &amp; Recipe Tips
+              </div>
+              <button
+                type="button"
+                disabled={loadingTips}
+                onClick={handleLoadCropTips}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-accent-soft px-3 text-xs font-semibold text-primary hover:opacity-90 disabled:opacity-50"
+              >
+                {loadingTips && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>{loadingTips ? "Loading..." : aiTips ? "Refresh Tips" : "Get Tips"}</span>
+              </button>
+            </div>
+            {tipsError && (
+              <p role="alert" className="mt-3 text-xs text-destructive">
+                {tipsError}
+              </p>
+            )}
+            {aiTips ? (
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
+                {aiTips}
+              </p>
+            ) : (
+              !tipsError && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Get AI-powered storage, ripening, and recipe ideas for {batch.cropName}.
+                </p>
+              )
+            )}
           </div>
         </div>
 
